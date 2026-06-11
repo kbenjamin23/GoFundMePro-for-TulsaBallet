@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tulsa Ballet × GoFundMe Pro — Partnership Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0B4021;--green-mid:#1a6035;--green-light:#2a7a45;
+  --lime:#CCF88E;--cream:#F8F5EE;--cream-dark:#EDE9E0;
+  --text:#1a1a14;--text-mid:#3a3a2e;--text-muted:#6b6b55;
+  --white:#ffffff;--shadow-sm:0 2px 8px rgba(11,64,33,.07);
+  --radius:16px;--radius-sm:10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;overflow-x:hidden;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(248,245,238,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--cream-dark);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:700;color:var(--green);}
+.nav-links{display:flex;gap:1.5rem;list-style:none;font-size:.73rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;}
+.nav-links a{color:var(--text-muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--green);}
+
+.sw{padding:5rem 2rem;max-width:1100px;margin:0 auto;}
+.lbl{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--green-light);margin-bottom:.75rem;}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;color:var(--green);}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;line-height:1.1;letter-spacing:-.025em;color:var(--green);}
+h3{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:600;color:var(--green);margin-bottom:.45rem;}
+p{color:var(--text-mid);line-height:1.7;}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}.d4{transition-delay:.32s;}
+
+.card{background:var(--white);border-radius:var(--radius);border:1px solid var(--cream-dark);padding:2rem;box-shadow:var(--shadow-sm);}
+
+/* HERO */
+#hero{padding:8rem 2rem 4rem;max-width:1100px;margin:0 auto;}
+.eyebrow{display:inline-flex;background:var(--green);color:var(--lime);font-family:'DM Mono',monospace;font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .9rem;border-radius:100px;margin-bottom:1.5rem;}
+.hero-sub{font-size:1.1rem;max-width:600px;margin-bottom:3rem;color:var(--text-mid);}
+.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--cream-dark);border:1px solid var(--cream-dark);border-radius:var(--radius);overflow:hidden;margin-top:2rem;}
+.stat-cell{background:var(--white);padding:1.75rem 1.5rem;}
+.stat-cell:last-child{background:var(--green);}
+.stat-cell:last-child .slbl{color:rgba(204,248,142,.7);}
+.stat-cell:last-child .snum{color:var(--lime);}
+.stat-cell:last-child .ssub{color:rgba(255,255,255,.55);}
+.slbl{font-family:'DM Mono',monospace;font-size:.67rem;letter-spacing:.11em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.4rem;}
+.snum{font-family:'DM Mono',monospace;font-size:2rem;font-weight:500;color:var(--green);line-height:1;}
+.ssub{font-size:.75rem;color:var(--text-muted);margin-top:.3rem;}
+
+/* CURRENT STATE */
+.stack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;}
+.sc{padding:1.75rem;}
+.sc-icon{font-size:1.9rem;margin-bottom:.9rem;}
+.sc h4{font-family:'DM Sans',sans-serif;font-weight:600;font-size:.95rem;color:var(--green);margin-bottom:.35rem;}
+.sc p{font-size:.875rem;}
+.missing{grid-column:1/-1;background:var(--green);}
+.missing h4{color:var(--lime);font-size:1.05rem;margin-bottom:1rem;}
+.mlist{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem 2rem;list-style:none;}
+.mlist li{font-size:.875rem;color:rgba(255,255,255,.85);display:flex;align-items:flex-start;gap:.5rem;padding:.25rem 0;}
+.mlist li::before{content:"—";color:var(--lime);flex-shrink:0;}
+.fee-callout{background:var(--lime);border-radius:var(--radius);padding:1.75rem 2rem;margin-top:1.25rem;display:flex;gap:1.5rem;align-items:flex-start;}
+.fci{font-size:2rem;flex-shrink:0;margin-top:.1rem;}
+.fc-title{font-weight:700;font-size:1rem;color:var(--green);margin-bottom:.4rem;}
+.fc-body{font-size:.875rem;color:var(--green-mid);line-height:1.65;}
+
+/* VALUE ADDS BAND */
+.va-band{background:var(--green);padding:5.5rem 0;}
+.va-inner{max-width:1100px;margin:0 auto;padding:0 2rem;}
+.va-inner .lbl{color:rgba(204,248,142,.7);}
+.va-intro{color:rgba(255,255,255,.65);margin-bottom:3.5rem;max-width:660px;font-size:1.02rem;}
+
+/* Feature value-add cards — large hero style */
+.va-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem;}
+.va-hero-card{border-radius:var(--radius);padding:2rem;}
+.va-lime{background:var(--lime);}
+.va-dark{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);}
+.va-lime .va-num{color:var(--green);}
+.va-dark .va-num{color:var(--lime);}
+.va-lime h4{color:var(--green);}
+.va-dark h4{color:var(--white);}
+.va-lime p{color:var(--green-mid);}
+.va-dark p{color:rgba(255,255,255,.65);}
+.va-lime .va-lbl{color:var(--green);opacity:.65;}
+.va-dark .va-lbl{color:rgba(204,248,142,.65);}
+.va-num{font-family:'DM Mono',monospace;font-size:2.4rem;font-weight:500;line-height:1;margin-bottom:.4rem;}
+.va-hero-card h4{font-weight:700;font-size:1rem;margin-bottom:.5rem;}
+.va-hero-card p{font-size:.85rem;line-height:1.6;}
+.va-lbl{font-family:'DM Mono',monospace;font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.6rem;display:block;}
+
+/* 3-col feature cards */
+.va-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.va-sm{border-radius:var(--radius);padding:1.5rem;}
+.va-sm .va-icon{font-size:1.6rem;margin-bottom:.75rem;}
+.va-sm h5{font-weight:600;font-size:.92rem;margin-bottom:.35rem;}
+.va-sm p{font-size:.82rem;line-height:1.55;}
+.va-sm.lime{background:var(--lime);}
+.va-sm.lime h5{color:var(--green);}
+.va-sm.lime p{color:var(--green-mid);}
+.va-sm.dark{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);}
+.va-sm.dark h5{color:var(--white);}
+.va-sm.dark p{color:rgba(255,255,255,.62);}
+.va-sm.dark .stat-chip{color:var(--lime);}
+.va-sm.lime .stat-chip{color:var(--green);}
+.stat-chip{font-family:'DM Mono',monospace;font-size:1.3rem;font-weight:500;margin-bottom:.2rem;display:block;}
+
+/* Competitive context — secondary, below value adds */
+.comp-context{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:var(--radius);padding:2rem 2.5rem;margin-top:1.25rem;}
+.comp-context h4{color:rgba(255,255,255,.7);font-size:.9rem;font-weight:600;margin-bottom:1rem;}
+.comp-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1rem;padding:.65rem 0;border-bottom:1px solid rgba(255,255,255,.07);align-items:start;}
+.comp-row:last-child{border-bottom:none;}
+.comp-feature{font-size:.82rem;color:rgba(255,255,255,.65);}
+.comp-gfm{font-size:.82rem;color:rgba(204,248,142,.9);display:flex;gap:.4rem;align-items:flex-start;}
+.comp-gfm::before{content:"✓";flex-shrink:0;}
+.comp-gl{font-size:.82rem;color:rgba(255,255,255,.3);display:flex;gap:.4rem;align-items:flex-start;}
+.comp-gl::before{content:"✗";flex-shrink:0;}
+.comp-col-head{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;padding-bottom:.5rem;}
+.comp-col-gfm{color:var(--lime);}
+.comp-col-gl{color:rgba(255,255,255,.35);}
+
+/* GALA SECTION */
+.gala-band{background:var(--cream-dark);padding:5rem 0;}
+.gala-inner{max-width:1100px;margin:0 auto;padding:0 2rem;}
+.gala-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.5rem;align-items:start;}
+.gala-hero{background:var(--green);border-radius:var(--radius);padding:2.5rem;}
+.gala-hero .lbl{color:rgba(204,248,142,.7);}
+.gala-hero h3{color:var(--lime);font-size:1.6rem;margin-bottom:.6rem;}
+.gala-hero p{color:rgba(255,255,255,.72);font-size:.88rem;line-height:1.65;}
+.gala-features{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.25rem;}
+.gala-feat{font-size:.82rem;color:rgba(255,255,255,.82);display:flex;gap:.5rem;align-items:flex-start;}
+.gala-feat::before{content:"✓";color:var(--lime);flex-shrink:0;}
+.gala-cards{display:grid;gap:1rem;}
+.gala-card{padding:1.5rem;}
+.gala-card h4{font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.3rem;}
+.gala-card p{font-size:.82rem;color:var(--text-muted);}
+.gala-stat{font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--green);margin-bottom:.2rem;line-height:1;}
+.case-study{background:var(--white);border:2px solid var(--green);border-radius:var(--radius);padding:1.75rem;margin-top:1.25rem;}
+.cs-label{font-family:'DM Mono',monospace;font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;}
+.cs-result{font-family:'DM Mono',monospace;font-size:1.6rem;font-weight:500;color:var(--green);margin-bottom:.4rem;line-height:1;}
+.cs-body{font-size:.83rem;color:var(--text-muted);}
+
+/* ROI */
+.roi-hl{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;line-height:1.06;letter-spacing:-.03em;color:var(--green);margin-bottom:.75rem;}
+.roi-hl span{color:var(--green-light);font-style:italic;}
+.roi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:2.5rem 0 1.25rem;}
+.rc{padding:1.75rem;}
+.rnum{font-family:'DM Mono',monospace;font-size:2.1rem;font-weight:500;color:var(--green);line-height:1;margin:.7rem 0 .35rem;}
+.rdesc{font-size:.8rem;color:var(--text-muted);}
+.rc.hl{background:var(--green);}
+.rc.hl .lbl{color:rgba(204,248,142,.7);}
+.rc.hl .rnum{color:var(--white);}
+.rc.hl .rdesc{color:rgba(255,255,255,.6);}
+.roi-total{background:var(--lime);border-radius:var(--radius);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
+.rt-lbl{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);}
+.rt-num{font-family:'DM Mono',monospace;font-size:2.8rem;font-weight:500;color:var(--green);}
+.rt-note{font-size:.78rem;color:var(--green-mid);margin-top:.2rem;}
+
+/* RECURRING ROI */
+.rec-roi{background:var(--green);border-radius:var(--radius);padding:2rem 2.5rem;margin:1.25rem 0;}
+.rec-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.12);}
+.rs-num{font-family:'DM Mono',monospace;font-size:2rem;font-weight:500;color:var(--lime);line-height:1;margin-bottom:.25rem;}
+.rs-lbl{font-weight:600;font-size:.85rem;color:var(--white);margin-bottom:.2rem;}
+.rs-desc{font-size:.78rem;color:rgba(255,255,255,.6);}
+
+/* PAYMENT SECTION */
+.pay-band{background:var(--green);padding:5rem 0;}
+.pay-inner{max-width:1100px;margin:0 auto;padding:0 2rem;}
+.pay-inner .lbl{color:rgba(204,248,142,.7);}
+.pay-inner h2{color:var(--white);margin-bottom:.5rem;}
+.pay-intro{color:rgba(255,255,255,.65);margin-bottom:3rem;}
+.fee-compare{background:var(--lime);border-radius:var(--radius);padding:2rem 2.5rem;display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;align-items:center;margin-bottom:1.25rem;}
+.fee-col-lbl{font-family:'DM Mono',monospace;font-size:.67rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);opacity:.7;margin-bottom:.5rem;}
+.fee-num{font-family:'DM Mono',monospace;font-size:2.4rem;font-weight:500;color:var(--green);line-height:1;margin-bottom:.3rem;}
+.fee-num.bad{color:#c0392b;text-decoration:line-through;font-size:2rem;}
+.fee-desc{font-size:.82rem;color:var(--green-mid);}
+.fee-arrow{text-align:center;font-size:2.5rem;color:var(--green);font-weight:300;}
+.pay-stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.psc{border-radius:var(--radius);padding:1.5rem;}
+.psc-lime{background:var(--lime);}
+.psc-dark{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);}
+.psc-lime .pstat,.psc-lime h5,.psc-lime p{color:var(--green);}
+.psc-dark .pstat{color:var(--lime);}
+.psc-dark h5{color:var(--white);}
+.psc-dark p{color:rgba(255,255,255,.6);}
+.pstat{font-family:'DM Mono',monospace;font-size:1.8rem;font-weight:500;line-height:1;margin-bottom:.3rem;}
+.psc h5{font-weight:600;font-size:.85rem;margin-bottom:.3rem;}
+.psc p{font-size:.79rem;line-height:1.5;}
+.pay-methods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.pm-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:var(--radius);padding:1.5rem;}
+.pm-icon{font-size:1.6rem;margin-bottom:.75rem;}
+.pm-name{font-weight:600;font-size:.95rem;color:var(--white);margin-bottom:.25rem;}
+.pm-rate{font-family:'DM Mono',monospace;font-size:.88rem;color:var(--lime);margin-bottom:.4rem;}
+.pm-note{font-size:.8rem;color:rgba(255,255,255,.6);}
+.cov-note{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:var(--radius);padding:1.5rem 2rem;display:flex;align-items:center;gap:1.5rem;margin-top:1.25rem;}
+.cov-pct{font-family:'DM Mono',monospace;font-size:2.5rem;font-weight:500;color:var(--lime);flex-shrink:0;}
+.cov-text{font-size:.88rem;color:rgba(255,255,255,.72);}
+.cov-text strong{color:var(--lime);}
+
+/* META */
+.meta-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;margin-top:2.5rem;align-items:start;}
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.ms-card{padding:1.5rem;}
+.ms-num{font-family:'DM Mono',monospace;font-size:1.8rem;font-weight:500;color:var(--green);line-height:1;margin-bottom:.3rem;}
+.ms-lbl{font-size:.8rem;color:var(--text-muted);}
+.meta-unlock{background:var(--green);border-radius:var(--radius);padding:2rem;}
+.meta-unlock .lbl{color:rgba(204,248,142,.7);}
+.meta-unlock h3{color:var(--lime);font-size:2rem;margin:.4rem 0 .7rem;font-family:'DM Mono',monospace;font-weight:500;}
+.meta-unlock p{color:rgba(255,255,255,.72);font-size:.875rem;}
+
+/* INTEGRATIONS */
+.int-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2.5rem;}
+.int-hero{grid-column:1/-1;background:var(--green);border-radius:var(--radius);padding:2.5rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2rem;}
+.int-hero h3{color:var(--lime);font-size:1.55rem;}
+.int-hero p{color:rgba(255,255,255,.72);margin-top:.5rem;font-size:.88rem;max-width:520px;}
+.int-badge{background:var(--lime);color:var(--green);font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .75rem;border-radius:100px;display:inline-block;margin-bottom:.75rem;}
+.int-logo{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:rgba(255,255,255,.13);}
+.int-feats{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem;}
+.int-feat{font-size:.82rem;color:rgba(255,255,255,.8);display:flex;gap:.5rem;align-items:flex-start;}
+.int-feat::before{content:"✓";color:var(--lime);flex-shrink:0;}
+.ic{padding:1.75rem;}
+.ic h4{font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.35rem;}
+.ic p{font-size:.82rem;color:var(--text-muted);}
+
+/* CALCULATOR */
+#calculator{padding:5.5rem 0;}
+.ci{max-width:1100px;margin:0 auto;padding:0 2rem;}
+.ci-intro{color:var(--text-muted);margin-bottom:3rem;}
+.calc-layout{display:grid;grid-template-columns:1fr 1.45fr;gap:2rem;}
+.calc-sliders{background:var(--white);border:1px solid var(--cream-dark);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow-sm);}
+.sg{margin-bottom:2rem;}
+.sg:last-child{margin-bottom:0;}
+.sl-lbl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.75rem;}
+.sl-lbl span{font-size:.875rem;color:var(--text-mid);font-weight:500;}
+.slval{font-family:'DM Mono',monospace;color:var(--green);font-size:1rem;font-weight:500;}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:2px;background:var(--cream-dark);outline:none;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--green);cursor:pointer;box-shadow:0 0 0 4px rgba(11,64,33,.15);transition:box-shadow .2s;}
+input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 0 6px rgba(11,64,33,.2);}
+.sh{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.63rem;color:var(--text-muted);margin-top:.35rem;}
+.calc-results{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-content:start;}
+.res-card{background:var(--white);border:1px solid var(--cream-dark);border-radius:var(--radius-sm);padding:1.5rem;box-shadow:var(--shadow-sm);}
+.res-card.big{grid-column:1/-1;background:var(--lime);border-color:transparent;}
+.res-card.big .rl{color:var(--green);opacity:.7;}
+.res-card.big .rn{color:var(--green);}
+.res-card.big .rb{color:var(--green-mid);}
+.rl{font-family:'DM Mono',monospace;font-size:.67rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.5rem;}
+.rn{font-family:'DM Mono',monospace;font-size:2rem;font-weight:500;color:var(--green);line-height:1;}
+.rb{font-size:.75rem;color:var(--text-muted);margin-top:.5rem;line-height:1.55;}
+.rb span{display:block;}
+
+/* IMPL */
+.impl-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;margin-top:2.5rem;align-items:start;}
+.tl-item{display:grid;grid-template-columns:95px 1fr;gap:1.5rem;padding:1.25rem 0;border-bottom:1px solid var(--cream-dark);}
+.tl-item:last-child{border-bottom:none;}
+.tl-week{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--text-muted);padding-top:.2rem;}
+.tl-content h4{font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.22rem;}
+.tl-content p{font-size:.82rem;color:var(--text-muted);}
+.impl-perks{display:grid;gap:1rem;}
+.iperk{padding:1.25rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;}
+.iperk-icon{font-size:1.35rem;flex-shrink:0;margin-top:.1rem;}
+.iperk h4{font-size:.88rem;font-weight:600;color:var(--green);margin-bottom:.18rem;}
+.iperk p{font-size:.79rem;color:var(--text-muted);}
+
+/* PRICING */
+.pricing-outer{border:2px solid var(--green);border-radius:var(--radius);overflow:hidden;margin-top:2.5rem;}
+.phead{background:var(--green);padding:2rem 2.5rem;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;}
+.phead h3{color:var(--lime);font-size:1.45rem;}
+.phead .term{font-family:'DM Mono',monospace;font-size:.73rem;color:rgba(204,248,142,.7);}
+.p-expiry{font-family:'DM Mono',monospace;font-size:.72rem;background:rgba(204,248,142,.15);color:var(--lime);padding:.3rem .85rem;border-radius:100px;border:1px solid rgba(204,248,142,.25);white-space:nowrap;}
+.psect{background:var(--cream);padding:.55rem 2rem;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--cream-dark);}
+.prow{display:grid;grid-template-columns:1.8fr 1fr 1fr;padding:1rem 2rem;gap:1rem;align-items:center;border-bottom:1px solid var(--cream-dark);background:var(--white);}
+.prow:nth-child(even){background:#fafaf8;}
+.prow:last-child{border-bottom:none;}
+.pr-lbl{font-weight:500;font-size:.92rem;color:var(--text);}
+.pr-lbl small{display:block;font-size:.76rem;color:var(--text-muted);font-weight:400;margin-top:.12rem;line-height:1.4;}
+.pcol-head{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);text-align:center;padding-bottom:.5rem;}
+.pstd{font-family:'DM Mono',monospace;font-size:.88rem;color:var(--text-muted);text-decoration:line-through;text-align:center;}
+.pyours{font-family:'DM Mono',monospace;font-size:.95rem;color:var(--green);font-weight:500;text-align:center;}
+.pwaived{font-family:'DM Mono',monospace;font-size:.88rem;color:#27ae60;text-align:center;font-weight:500;}
+.pna{font-family:'DM Mono',monospace;font-size:.82rem;color:var(--text-muted);text-align:center;opacity:.55;}
+.p-note{padding:1.25rem 2.5rem;background:var(--white);border-top:1px solid var(--cream-dark);font-size:.78rem;color:var(--text-muted);}
+
+/* CLOSING */
+#closing{text-align:center;padding:6rem 2rem;}
+#closing p{max-width:540px;margin:.75rem auto 0;font-size:1.05rem;}
+.sig{margin-top:3rem;}
+.sig-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--green);}
+.sig-title{font-size:.78rem;color:var(--text-muted);margin-top:.25rem;font-family:'DM Mono',monospace;letter-spacing:.07em;}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--cream-dark);font-family:'DM Mono',monospace;font-size:.7rem;color:var(--text-muted);letter-spacing:.06em;}
+
+@media(max-width:900px){
+  .stat-strip,.va-3col,.roi-grid,.pay-stat-row,.pay-methods-grid,.va-hero-grid,.stack-grid,.gala-grid,.meta-grid,.int-grid,.calc-layout,.impl-grid{grid-template-columns:1fr 1fr;}
+  .int-hero,.fee-compare{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .prow{grid-template-columns:1.4fr 1fr 1fr;}
+  .gala-features,.int-feats{grid-template-columns:1fr;}
+  .comp-row{grid-template-columns:1.2fr 1fr;}
+}
+@media(max-width:560px){
+  .stat-strip,.roi-grid,.calc-results,.pay-stat-row,.pay-methods-grid,.va-3col,.va-hero-grid,.rec-stats{grid-template-columns:1fr;}
+  .mlist{grid-template-columns:1fr 1fr;}
+  .roi-total{flex-direction:column;gap:.5rem;align-items:flex-start;}
+  .prow{grid-template-columns:1fr;}
+  .comp-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tulsa Ballet × GoFundMe Pro</div>
+  <ul class="nav-links">
+    <li><a href="#current-state">Today</a></li>
+    <li><a href="#value-adds">Platform Value</a></li>
+    <li><a href="#gala">Gala</a></li>
+    <li><a href="#roi">ROI</a></li>
+    <li><a href="#calculator">Calculator</a></li>
+    <li><a href="#questions">Q&amp;A</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#onboarding">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<div id="hero">
+  <div class="reveal">
+    <div class="eyebrow">Partnership Proposal · Confidential</div>
+    <h1>A platform that performs<br><em style="font-style:italic;color:var(--green-light);">as beautifully as you do.</em></h1>
+    <p class="hero-sub">Prepared for Steven Hargrove, James Hollanger, Jonas Heath, and Executive Director Stacey Jenkins. Everything discussed across our three conversations, in one place: a better donor experience, a platform built for your gala, and the tools to build the recurring giving program Tulsa Ballet doesn't yet have.</p>
+  </div>
+  <div class="stat-strip reveal d2">
+    <div class="stat-cell">
+      <div class="slbl">Online Campaign Revenue</div>
+      <div class="snum">$400K</div>
+      <div class="ssub">Current annual giving</div>
+    </div>
+    <div class="stat-cell">
+      <div class="slbl">Annual Gala Revenue</div>
+      <div class="snum">$1.3M</div>
+      <div class="ssub">Manual process today</div>
+    </div>
+    <div class="stat-cell">
+      <div class="slbl">Recurring Donors Today</div>
+      <div class="snum">~10</div>
+      <div class="ssub">Massive growth opportunity</div>
+    </div>
+    <div class="stat-cell">
+      <div class="slbl">Combined Year 1 Upside</div>
+      <div class="snum">$68K+</div>
+      <div class="ssub">AI lift + payment methods + recurring</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ CURRENT STATE ═══════ -->
+<div id="current-state" class="sw">
+  <div class="reveal">
+    <div class="lbl">Where You Are Today</div>
+    <h2>Three things worth solving before your next gala.</h2>
+    <p style="max-width:600px;margin-top:.75rem;">Tulsa Ballet's fundraising operation runs across disconnected tools — an online giving platform not built for scale, a $1.3M gala without integrated technology, and a recurring giving program that's barely started. GoFundMe Pro addresses all three.</p>
+  </div>
+  <div class="stack-grid">
+    <div class="card sc reveal d1">
+      <div class="sc-icon">💸</div>
+      <h4>High Checkout Fees Driving High-Value Donors to Write Checks</h4>
+      <p>Effective online giving fees approaching 10% — combined with a mandatory login — create friction at the exact moment a high-value patron is ready to give. Some choose to mail a check instead. GoFundMe Pro's streamlined checkout, no-login experience, and 75% donor fee coverage rate eliminate the friction and bring those gifts online.</p>
+    </div>
+    <div class="card sc reveal d2">
+      <div class="sc-icon">🎭</div>
+      <h4>$1.3M Gala Running Without an Integrated Platform</h4>
+      <p>The annual gala — Tulsa Ballet's largest revenue event — runs without mobile bidding, integrated paddle raise, or centralized check-in connected to the CRM. Staff manage the most complex night of the year across disconnected tools. GoFundMe Pro's Live Events consolidates everything into one platform.</p>
+    </div>
+    <div class="card sc reveal d3">
+      <div class="sc-icon">🔄</div>
+      <h4>~10 Recurring Donors — A Sustainer Program Waiting to Be Built</h4>
+      <p>~$5K/year in recurring revenue from an estimated 10 donors. The tools to systematically convert one-time givers and gala attendees into monthly supporters — AI-powered nudges, smart retries, a donor self-service portal — don't yet exist in Tulsa Ballet's current stack.</p>
+    </div>
+    <div class="card sc missing reveal">
+      <h4>What a modern giving platform unlocks for Tulsa Ballet</h4>
+      <ul class="mlist">
+        <li>Full gala platform — mobile bidding, paddle raise, live auction, check-in, and self-checkout in one system</li>
+        <li>AI ask amounts that adapt per donor — 7% tested revenue lift on every online gift</li>
+        <li>No-login giving — patrons complete gifts without creating an account</li>
+        <li>Impact tiles — visual storytelling connecting each gift amount to a specific mission outcome</li>
+        <li>Recurring nudges — automated prompt to convert one-time donors to monthly at the right moment</li>
+        <li>Donor self-service portal — members manage recurring gifts with a magic link, no password needed</li>
+        <li>Tessitura integration — every gift syncs automatically, no manual entry after the gala</li>
+        <li>Apple Pay, Google Pay, Venmo — 1-click checkout for the mobile-first younger donor</li>
+        <li>GoFundMe consumer network — 200M+ donors who can discover Tulsa Ballet organically</li>
+        <li>Peer-to-peer and social giving — turn board members and patrons into fundraisers</li>
+        <li>Automated tax receipts — personalized and instant after every gift, no staff action required</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="fee-callout reveal">
+    <div class="fci">⚠️</div>
+    <div>
+      <div class="fc-title">High Online Fees Are Pushing High-Value Donors to Write Checks — GoFundMe Pro Fixes This on Day One</div>
+      <div class="fc-body">When donors encounter a ~10% fee ask at online checkout — or are asked to create an account — high-value patrons sometimes choose to mail a check rather than complete the transaction. GoFundMe Pro's checkout requires no login, presents a streamlined fee coverage prompt that 75% of donors accept — so the fee burden shifts from Tulsa Ballet to donors who are happy to cover it. The result: gifts that previously ended up as paper checks complete online, with full donor data captured and synced to Tessitura automatically.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PLATFORM VALUE ADDS ═══════ -->
+<div id="value-adds" class="va-band">
+  <div class="va-inner">
+    <div class="reveal">
+      <div class="lbl">GoFundMe Pro — Platform Value</div>
+      <h2 style="color:var(--white);">Not just a donation form.<br>A complete giving system.</h2>
+      <p class="va-intro">Here's what GoFundMe Pro actually does — features rooted in real data, built for organizations growing across multiple giving channels.</p>
+    </div>
+
+    <!-- Hero value adds: 2 large cards -->
+    <div class="va-hero-grid">
+      <div class="va-hero-card va-lime reveal d1">
+        <span class="va-lbl">Intelligent Ask Amounts</span>
+        <div class="va-num">7%</div>
+        <h4>AI that knows what to ask — and when</h4>
+        <p>GoFundMe Intelligence is trained on $40B+ raised across 200M+ donors — the largest giving dataset in the world. Intelligent Ask Amounts serves every visitor a personalized donation array optimized for your goal: revenue, conversion, or recurring growth. When optimized for recurring, it identifies donors likely to give monthly and shows them a recurring form. When they're somewhat likely, it shows a one-time form with a recurring nudge. The result: a 7% tested revenue lift and 5.15% increase in recurring conversion — statistically validated and published in GoFundMe Pro's public research hub. GiveLively serves a static array you set manually.</p>
+      </div>
+      <div class="va-hero-card va-dark reveal d2">
+        <span class="va-lbl">Embedded Giving</span>
+        <div class="va-num">28%</div>
+        <h4>More revenue per site visitor — without changing your website</h4>
+        <p>GoFundMe Pro's internal platform testing shows a 28% lift in revenue per site visitor when embedded giving forms are live on your website. Forms appear inline — no page redirect — automatically adjust to mobile, surface recurring nudges to every visitor, and load fast enough that they don't affect site performance. Tulsa Ballet's website already drives ticket buyers and mission-curious visitors; embedded giving turns that traffic into donors.</p>
+      </div>
+    </div>
+
+    <!-- 3-col feature cards -->
+    <div class="va-3col">
+      <div class="va-sm dark reveal d1">
+        <div class="va-icon">📱</div>
+        <span class="stat-chip">28%</span>
+        <h5>Embedded Giving — Revenue Lift Per Site Visitor</h5>
+        <p>GoFundMe Pro's internal platform testing shows a 28% lift in revenue per site visitor when embedded giving forms are enabled on your website. Forms appear inline — no page redirect — automatically adjust to mobile, and surface recurring nudges to every visitor. One month after launch, nonprofits are already reporting new recurring donors acquired through the nudge alone.</p>
+      </div>
+      <div class="va-sm lime reveal d2">
+        <div class="va-icon">🔓</div>
+        <span class="stat-chip">No login</span>
+        <h5>Frictionless Checkout — No Mandatory Account Creation</h5>
+        <p>Donors complete gifts without creating an account. Returning donors use a magic link for instant, passwordless access. For Tulsa Ballet's high-value members who currently mail checks rather than log in to GiveLively, this removes every barrier between intent and gift. One-click digital wallets (Apple Pay, Google Pay, Venmo) complete the experience on mobile in seconds.</p>
+      </div>
+      <div class="va-sm dark reveal d3">
+        <div class="va-icon">🖼️</div>
+        <span class="stat-chip">Impact Tiles</span>
+        <h5>Visual Impact Storytelling at the Moment of Decision</h5>
+        <p>Impact blocks connect each donation amount to a specific, tangible outcome — "Sponsor a young dancer's class for a season" or "Bring a school group to opening night." When donors understand the impact of their gift, they give more and return more often. GoFundMe Pro's research consistently shows that impact framing at the ask moment increases both conversion and gift size.</p>
+      </div>
+    </div>
+
+    <div class="va-3col">
+      <div class="va-sm lime reveal d1">
+        <div class="va-icon">🔄</div>
+        <span class="stat-chip">10× LTV</span>
+        <h5>Recurring Nudge — Convert One-Time Donors at the Right Moment</h5>
+        <p>An animated recurring nudge appears when a donor selects a mid-range gift amount — suggesting a monthly equivalent of one-quarter of their one-time selection. A $100 one-time gift prompts a $25/month ask. Recurring donors have 10× greater lifetime value than one-time donors. For Tulsa Ballet with ~10 recurring donors today, even converting 50 gala attendees to $25/month adds $15,000/year in compounding revenue.</p>
+      </div>
+      <div class="va-sm dark reveal d2">
+        <div class="va-icon">👤</div>
+        <span class="stat-chip">Self-Service</span>
+        <h5>Donor Portal with Magic Links — Members Own Their Experience</h5>
+        <p>Donors update payment methods, adjust giving amounts, pause, cancel, or reactivate recurring gifts — all without contacting Tulsa Ballet staff. End-of-year tax receipts available on demand. Magic link login means no password, no friction, no calls to your development office asking "how do I cancel my recurring gift." Reduces administrative load on every membership renewal cycle.</p>
+      </div>
+      <div class="va-sm dark reveal d3">
+        <div class="va-icon">🏗️</div>
+        <span class="stat-chip">Studio Builder</span>
+        <h5>Drag-and-Drop Campaign Builder — No Developer Needed</h5>
+        <p>Campaign Studio's no-code builder lets Tulsa Ballet staff publish a fully branded donation page within days of kickoff — no developer, no ticket queue. Adjust copy, swap images, change ask arrays, update designations — from any device, in seconds. Pre-launch revenue and conversion projections built in.</p>
+      </div>
+    </div>
+
+    <div class="va-3col">
+      <div class="va-sm dark reveal d1">
+        <div class="va-icon">🧾</div>
+        <span class="stat-chip">Instant</span>
+        <h5>Automated, Personalized Tax Receipts</h5>
+        <p>Every gift triggers an automatic, personalized tax receipt — no staff action required. End-of-year giving statements are generated and available through the donor portal. Donors can request another copy at any time via their dashboard. Gala gifts, online gifts, and recurring gifts all handled the same way, automatically.</p>
+      </div>
+      <div class="va-sm lime reveal d2">
+        <div class="va-icon">📊</div>
+        <span class="stat-chip">2–3%/mo</span>
+        <h5>Recurring Donor Base Growth — Platform-Wide Benchmark</h5>
+        <p>GoFundMe Pro's fundraising inspiration hub benchmarks recurring donor base growth at 2–3% per month for organizations actively using recurring nudges and Intelligent Ask Amounts. For Tulsa Ballet starting from ~10 recurring donors, this means a meaningfully larger sustainer program within one year — compounding every month.</p>
+      </div>
+      <div class="va-sm dark reveal d3">
+        <div class="va-icon">📈</div>
+        <span class="stat-chip">Campaign Insights</span>
+        <h5>Real-Time Reporting Across Every Channel</h5>
+        <p>Live campaign performance, donor histories, and designation breakdowns in one dashboard — online giving, gala gifts, and recurring all visible together. Pre-launch revenue projections help set realistic goals. Post-event, gala data syncs to Tessitura automatically. The manual reconciliation that follows every event ends at go-live.</p>
+      </div>
+    </div>
+
+    <!-- Competitive context — simplified, secondary -->
+    <div class="comp-context reveal">
+      <h4>GoFundMe Pro — what the platform delivers for Tulsa Ballet</h4>
+      <div class="comp-row" style="padding-bottom:.4rem;">
+        <div class="comp-col-head" style="color:rgba(255,255,255,.4);">Capability</div>
+        <div class="comp-col-head comp-col-gfm">GoFundMe Pro</div>
+        <div class="comp-col-head comp-col-gl">Current State (GiveLively)</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-feature">AI ask optimization</div>
+        <div class="comp-gfm">7% tested revenue lift · 5.15% recurring conversion lift · trained on $40B+ in giving data</div>
+        <div class="comp-gl">Static manual arrays — no optimization</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-feature">Gala &amp; live events</div>
+        <div class="comp-gfm">Full Live Events platform — mobile bidding, paddle raise, auction, check-in, self-checkout</div>
+        <div class="comp-gl">Basic event ticketing only</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-feature">Recurring giving tools</div>
+        <div class="comp-gfm">AI nudges, smart retries, self-service donor portal — 10× LTV per recurring donor</div>
+        <div class="comp-gl">Basic recurring — no nudges, no retries</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-feature">Tessitura integration</div>
+        <div class="comp-gfm">Native real-time sync — every gift, gala transaction, and recurring pledge flows automatically</div>
+        <div class="comp-gl">Not available — manual entry required</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-feature">Donor checkout experience</div>
+        <div class="comp-gfm">No login required · magic links · 1-click digital wallets · Giving Cart for multi-fund checkout</div>
+        <div class="comp-gl">Account creation encouraged — adds friction</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-feature">New donor acquisition</div>
+        <div class="comp-gfm">200M+ person GoFundMe network · exclusive Meta integration · 0% Facebook Fundraiser fees</div>
+        <div class="comp-gl">No consumer network — acquisition is fully self-driven</div>
+      </div>
+      <div class="comp-row">
+        <div class="comp-feature">Impact tiles &amp; campaign design</div>
+        <div class="comp-gfm">Drag-and-drop Studio builder · impact blocks · full brand control · no code needed · pre-launch revenue projections</div>
+        <div class="comp-gl">Functional forms — limited design control</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ GALA & EVENTS ═══════ -->
+<div id="gala" class="gala-band">
+  <div class="gala-inner">
+    <div class="reveal">
+      <div class="lbl">Gala &amp; Live Events</div>
+      <h2>Your $1.3M gala deserves a platform that matches the night.</h2>
+      <p style="max-width:600px;margin-top:.75rem;">A $1.3M gala deserves a platform built for it — end-to-end, fully integrated, with mobile bidding, paddle raise, live auction, and seamless check-in running from a single dashboard that syncs everything back to GoFundMe Pro and Tessitura.</p>
+    </div>
+    <div class="gala-grid">
+      <div>
+        <div class="gala-hero reveal d1">
+          <div class="lbl">Live Events by GoFundMe Pro</div>
+          <h3>Everything your gala needs. One platform.</h3>
+          <p>Mobile bidding, paddle raise, silent and live auction, check-in with credit card capture, self-checkout, digital bid displays, text-to-donate, table seating, and real-time fundraising thermometers — all managed from a single dashboard, all syncing back to GoFundMe Pro and then to Tessitura.</p>
+          <div class="gala-features">
+            <div class="gala-feat">Mobile bidding via desktop, SMS, or phone</div>
+            <div class="gala-feat">Paddle raise with preset + custom amounts</div>
+            <div class="gala-feat">Silent &amp; live auction with auto outbid alerts</div>
+            <div class="gala-feat">Check-in with card capture on arrival</div>
+            <div class="gala-feat">Self-checkout with instant email receipt</div>
+            <div class="gala-feat">Live bid displays &amp; fundraising thermometers</div>
+            <div class="gala-feat">Text-to-donate during live appeal moments</div>
+            <div class="gala-feat">Table seating &amp; group registration</div>
+            <div class="gala-feat">All gifts sync instantly to Tessitura</div>
+            <div class="gala-feat">Single sign-on with GoFundMe Pro account</div>
+          </div>
+        </div>
+        <div class="case-study reveal">
+          <div class="cs-label">Case Study — Sanford Health Foundation Children's Gala</div>
+          <div class="cs-result">$1.1M raised · 80+ staff hours saved</div>
+          <p class="cs-body">"Attendee information and tables were pre-loaded, paddle numbers assigned at check-in — removing the burden of inputting data on the spot, speeding up check-in, and greatly reducing human error." Credit card readers captured payment on arrival. All gifts synced instantly to GoFundMe Pro. 40 new donors acquired. The team estimated 80+ hours saved through automation alone.</p>
+        </div>
+      </div>
+      <div class="gala-cards">
+        <div class="card gala-card reveal d1">
+          <div class="gala-stat">$946K</div>
+          <h4>Faith In Practice Gala — $146K Above Goal</h4>
+          <p>Hybrid gala using GoFundMe Pro Live Events — silent auction, text-to-donate, ticketing, and messaging. 316 in-person + 62 virtual attendees. Goal: $800K. Raised: $946,000.</p>
+        </div>
+        <div class="card gala-card reveal d2">
+          <div class="gala-stat">Manual → Automated</div>
+          <h4>Replace the Fragmented Gala Process with One Platform</h4>
+          <p>Managing a $1.3M gala across disconnected tools — separate bidding software, manual check-in, spreadsheet reconciliation — creates risk on the most important night of the year. Live Events consolidates everything: registration, seating, bidding, check-in, paddle raise, and checkout. One login, one dashboard, one data model feeding Tessitura automatically.</p>
+        </div>
+        <div class="card gala-card reveal d3">
+          <div class="gala-stat">Next Morning</div>
+          <h4>Every Gala Gift Syncs to Tessitura Automatically</h4>
+          <p>Paddle raise commitments, auction wins, and text-to-donate gifts all flow from Live Events into GoFundMe Pro, then sync to Tessitura via the native integration. No manual reconciliation after the event. Donor records updated automatically — the development team starts stewarding gala donors the next morning.</p>
+        </div>
+        <div class="card gala-card reveal d4">
+          <div class="gala-stat">Barre Society</div>
+          <h4>Grow Younger Membership — Barre Society &amp; Circle of Friends</h4>
+          <p>Barre Society — Tulsa Ballet's group of young professionals under 40 at $10/month — grows when joining is frictionless. GoFundMe Pro's no-login checkout, 1-click digital wallets, and Giving Cart let a patron add their Barre Society membership plus a Circle of Friends gift in a single session. Meet younger donors on Venmo and the platforms they already use, with a checkout experience that matches how they spend everywhere else.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ROI ═══════ -->
+<div id="roi" class="sw">
+  <div class="reveal">
+    <div class="lbl">Return on Investment</div>
+    <p class="roi-hl">$68,000+ in Year 1 revenue opportunity.<br><span>From platform capabilities alone.</span></p>
+    <p style="max-width:600px;color:var(--text-muted);">ROI is calculated on Tulsa Ballet's $400K in online campaign revenue. Gala transactions are currently processed separately, so platform lift applies to online giving volume.</p>
+  </div>
+
+  <div class="roi-grid">
+    <div class="card rc reveal d1">
+      <div class="lbl">Donor Fee Coverage</div>
+      <div class="rnum">$30,000+</div>
+      <div class="rdesc">75% of donors opt to cover processing fees when prompted — GoFundMe Pro platform data. On $400K in online giving, shifting that cost from Tulsa Ballet to donors who are happy to cover it returns significant revenue to the mission — with no change to the donor experience beyond a simple opt-in prompt.</div>
+    </div>
+    <div class="card rc reveal d2">
+      <div class="lbl">AI Ask Amount Lift</div>
+      <div class="rnum">$28,000</div>
+      <div class="rdesc">$400K × 7% tested revenue lift from Intelligent Ask Amounts = $28,000 in new annual revenue. Validated across $40B in giving data. Configurable toward revenue, conversion, or recurring growth.</div>
+    </div>
+    <div class="card rc reveal d3">
+      <div class="lbl">Payment Method Expansion</div>
+      <div class="rnum">$16,000+</div>
+      <div class="rdesc">Conservative 10% conversion lift from adding Apple Pay, Google Pay, Venmo, and ACH. GoFundMe Pro platform data: 14% mobile lift when digital wallets enabled. Applied to $400K online volume.</div>
+    </div>
+  </div>
+
+  <!-- Recurring ROI callout -->
+  <div class="rec-roi reveal">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:2rem;align-items:start;">
+      <div style="grid-column:1/3;">
+        <div class="lbl" style="color:rgba(204,248,142,.7);">Recurring Giving — The Biggest Untapped Lever</div>
+        <h3 style="color:var(--lime);font-size:1.5rem;margin-bottom:.6rem;">10 recurring donors today. GoFundMe Pro is built to build hundreds.</h3>
+        <p style="color:rgba(255,255,255,.72);font-size:.875rem;line-height:1.65;">Tulsa Ballet has ~$5K in annual recurring revenue from an estimated 10 donors. GoFundMe Pro's recurring nudge places an animated monthly giving prompt in front of every donor who selects a mid-range gift. When Intelligent Ask Amounts is set to optimize for recurring conversion, it identifies likely monthly donors and shows them a recurring form — maximizing conversion without sacrificing one-time revenue. At Tulsa Ballet's scale, converting even 50 one-time donors to $25/month adds $15,000/year in predictable, compounding revenue. GFM Pro benchmarks show organizations actively using recurring tools grow their sustainer base 2–3% per month.</p>
+      </div>
+      <div>
+        <div class="rs-num">10×</div>
+        <div class="rs-lbl">Recurring LTV</div>
+        <div class="rs-desc">Recurring donors have 10× greater lifetime value than one-time donors. Source: GoFundMe Pro Research Hub.</div>
+      </div>
+      <div>
+        <div class="rs-num">5.15%</div>
+        <div class="rs-lbl">Avg. recurring conversion lift</div>
+        <div class="rs-desc">Intelligent Ask Amounts increases recurring conversion by 5.15% on average. Optimized for conversion: 6.5% lift. Source: GFM Pro published A/B test data.</div>
+      </div>
+    </div>
+    <div class="rec-stats">
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(204,248,142,.7);margin-bottom:.4rem;">Recurring Nudge Mechanics</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);">Animated prompt appears at mid-range gift amounts — suggesting a monthly amount equal to one-quarter of the one-time selection. A $100 gift prompts a $25/month ask. Post-gala, paddle raise donors can be enrolled in an automated email series targeting recurring conversion.</p>
+      </div>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(204,248,142,.7);margin-bottom:.4rem;">Smart Recurring Retries</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);">When a recurring gift soft-declines, GoFundMe Pro retries at the optimal time rather than canceling the donor. AI-enabled auto-retry logic improves credit card acceptance silently — no staff involvement, no lost donors.</p>
+      </div>
+      <div>
+        <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(204,248,142,.7);margin-bottom:.4rem;">28% Revenue Lift — Embedded Giving</div>
+        <p style="font-size:.82rem;color:rgba(255,255,255,.7);">Internal GoFundMe Pro platform testing shows a 28% lift in revenue per site visitor when embedded giving forms are enabled — the same forms that surface recurring nudges automatically to every visitor on Tulsa Ballet's website.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="roi-total reveal">
+    <div>
+      <div class="rt-lbl">Combined Year 1 Upside</div>
+      <div class="rt-note">AI lift ($28K) + payment method lift ($16K) + donor coverage ($30K+) · Recurring compounds in Year 2+</div>
+    </div>
+    <div class="rt-num">$74,000+</div>
+  </div>
+</div>
+
+<!-- ═══════ PRICING ═══════ -->
+<div id="pricing" class="sw">
+  <div class="reveal">
+    <div class="lbl">Your Custom Pricing</div>
+    <h2>Two options. One goal: lower costs, better experience.</h2>
+    <p style="max-width:580px;margin-top:.75rem;">Two structures built around Tulsa Ballet's goals — bringing the gala online and building a better online giving experience. Option A has a lower subscription and works well at current online volume. Option B's lower per-transaction rate is designed for the gala: at $500K–$750K processed online, the fee savings pay for the higher subscription. Either way, Tulsa Ballet's effective fee rate drops significantly below what GiveLively is charging today.</p>
+  </div>
+
+  <!-- Two pricing options side by side -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;" class="reveal">
+
+    <!-- Option A -->
+    <div style="border:2px solid var(--cream-dark);border-radius:var(--radius);overflow:hidden;">
+      <div style="background:var(--cream-dark);padding:1.5rem 2rem;">
+        <div style="font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:.3rem;">Option A — Lower Subscription</div>
+        <div style="font-family:'DM Mono',monospace;font-size:2rem;font-weight:500;color:var(--green);line-height:1;">$4,308<span style="font-size:1rem;opacity:.6;">/yr</span></div>
+        <div style="font-size:.78rem;color:var(--text-muted);margin-top:.3rem;">Discounted from $6,108</div>
+      </div>
+      <div style="background:var(--white);padding:1.5rem 2rem;">
+        <div style="display:grid;gap:.75rem;">
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">Platform fee</span><span style="font-family:'DM Mono',monospace;color:var(--green);font-weight:500;">4%</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">Credit card processing</span><span style="font-family:'DM Mono',monospace;color:var(--green);font-weight:500;">2.4% + $0.30</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">ACH / bank transfer</span><span style="font-family:'DM Mono',monospace;color:var(--green);font-weight:500;">1% + $0.30</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">PayPal / Venmo</span><span style="font-family:'DM Mono',monospace;color:var(--green);font-weight:500;">2.5% + $0.30</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">Live Events (gala platform)</span><span style="font-family:'DM Mono',monospace;color:var(--green-light);font-weight:500;">Included (waived)</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;"><span style="color:var(--text-mid);">Tessitura / Shuffle Labs</span><span style="font-family:'DM Mono',monospace;color:var(--text-muted);">+$4,200/yr add-on</span></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Option B -->
+    <div style="border:2px solid var(--green);border-radius:var(--radius);overflow:hidden;">
+      <div style="background:var(--green);padding:1.5rem 2rem;">
+        <div style="font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(204,248,142,.7);margin-bottom:.3rem;">Option B — Lower Transaction Rate</div>
+        <div style="font-family:'DM Mono',monospace;font-size:2rem;font-weight:500;color:var(--lime);line-height:1;">$11,748<span style="font-size:1rem;opacity:.6;">/yr</span></div>
+        <div style="font-size:.78rem;color:rgba(255,255,255,.55);margin-top:.3rem;">3-year term</div>
+      </div>
+      <div style="background:var(--white);padding:1.5rem 2rem;">
+        <div style="display:grid;gap:.75rem;">
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">Platform fee</span><span style="font-family:'DM Mono',monospace;color:var(--green);font-weight:500;">3%</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">Credit card processing</span><span style="font-family:'DM Mono',monospace;color:var(--green);font-weight:500;">1.99% + $0.30</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">ACH / bank transfer</span><span style="font-family:'DM Mono',monospace;color:var(--green);font-weight:500;">1% + $0.30</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">PayPal / Venmo</span><span style="font-family:'DM Mono',monospace;color:var(--green);font-weight:500;">2.5% + $0.30</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;border-bottom:1px solid var(--cream-dark);"><span style="color:var(--text-mid);">Live Events (gala platform)</span><span style="font-family:'DM Mono',monospace;color:var(--green-light);font-weight:500;">Included (waived)</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:.85rem;padding:.5rem 0;"><span style="color:var(--text-mid);">Tessitura / Shuffle Labs</span><span style="font-family:'DM Mono',monospace;color:var(--text-muted);">+$4,200/yr add-on</span></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Tessitura / Shuffle Labs note -->
+  <div style="background:var(--white);border:1px solid var(--cream-dark);border-radius:var(--radius);padding:1.5rem 2rem;margin-top:1.25rem;display:grid;grid-template-columns:auto 1fr;gap:1.25rem;align-items:start;" class="reveal">
+    <div style="font-size:1.5rem;">🔗</div>
+    <div>
+      <div style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.3rem;">Tessitura Integration — Powered by Shuffle Labs · $4,200/yr</div>
+      <p style="font-size:.82rem;color:var(--text-muted);">The Tessitura integration is built and maintained by Shuffle Labs — a direct API integration, not a middleware workaround. Onboarding takes approximately 4 weeks: scoping calls, data mapping, testing, and validation. Jonas mentioned this is a must-have for the team. The $4,200 is an annual license. If Tulsa Ballet moves off Tessitura in the coming year, the integration simply isn't renewed — no long-term lock-in on the CRM side.</p>
+    </div>
+  </div>
+
+  <!-- Fee psychology note -->
+  <div style="background:var(--lime);border-radius:var(--radius);padding:1.5rem 2rem;margin-top:1.25rem;display:flex;gap:1.25rem;align-items:flex-start;" class="reveal">
+    <div style="font-size:1.5rem;flex-shrink:0;">💡</div>
+    <div>
+      <div style="font-weight:700;font-size:.93rem;color:var(--green);margin-bottom:.3rem;">James asked the right question — 8% is where conversion drops off.</div>
+      <p style="font-size:.82rem;color:var(--green-mid);">GoFundMe Pro's data shows donor coverage and conversion decline sharply above 8% in combined fees. GiveLively's 11% sits above that threshold — which is why donors are calling to ask if they can mail a check instead. At Option A's ~6.4% blended or Option B's ~4.99%, the ask stays below that threshold. With 75% of donors opting to cover fees on GoFundMe Pro, the effective cost to Tulsa Ballet drops significantly from day one.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ QUESTIONS FROM THE CALLS ═══════ -->
+<div id="questions" class="sw" style="background:var(--cream-dark);padding:5rem 2rem;max-width:none;">
+  <div style="max-width:1100px;margin:0 auto;">
+  <div class="reveal">
+    <div class="lbl">Questions Answered</div>
+    <h2>Everything James and Jonas asked — answered.</h2>
+    <p style="max-width:600px;margin-top:.75rem;">Between the two calls, your team asked exactly the right questions. Here's a clear record of how GoFundMe Pro handles each scenario.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:2.5rem;">
+
+    <div class="card reveal d1" style="padding:1.75rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;">Jonas asked — Membership installments</div>
+      <h4 style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.4rem;">Splitting a $5,500 membership into monthly payments</h4>
+      <p style="font-size:.82rem;color:var(--text-muted);">Yes. Build a dedicated membership page with a monthly recurring amount pre-set ($458/month for a $5,500 annual). The donor enrolls once, processes automatically every month, and gets a branded receipt each time. Frequencies available: daily, weekly, bi-weekly, monthly, bi-monthly, quarterly, semi-annual, annual. Donors manage their own plan via the self-service portal — including updating card info and pausing — without contacting your team.</p>
+    </div>
+
+    <div class="card reveal d2" style="padding:1.75rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;">Jonas asked — Capital campaign recurring</div>
+      <h4 style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.4rem;">Annual recurring charges for corporate donors on a capital campaign</h4>
+      <p style="font-size:.82rem;color:var(--text-muted);">Exactly right use case. Set up a capital campaign page with an annual recurring option — a corporate donor enrolls once, charges each year automatically. No annual renewal outreach needed. The same logic applies for multi-year pledges: build the installment plan once, let the system process it. Eliminates the "chasing down the pledge" problem entirely.</p>
+    </div>
+
+    <div class="card reveal d1" style="padding:1.75rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;">James asked — Split payments on auction items</div>
+      <h4 style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.4rem;">Two people splitting a $40,000 auction item at a table</h4>
+      <p style="font-size:.82rem;color:var(--text-muted);">Clone the auction item — takes two clicks. Assign one winner at $20,000, assign the cloned item to the second winner at $20,000. Each gets their own cart, their own receipt, and their own tax documentation. Works the same way for any split: 3 people, 4 people, unequal amounts. The purchase note field lets you flag the split internally so reconciliation is clean.</p>
+    </div>
+
+    <div class="card reveal d2" style="padding:1.75rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;">James asked — Split payments across methods</div>
+      <h4 style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.4rem;">$2,000 on a credit card now, $8,000 DAF check in two weeks</h4>
+      <p style="font-size:.82rem;color:var(--text-muted);">Process as two separate transactions. The $2,000 credit card charge runs through GoFundMe Pro immediately. For the DAF portion: if the donor uses DAFpay, they select it at checkout and recommend a grant from their DAF provider — it's recorded automatically as an offline donation with type "DAF Pay" and syncs to Tessitura. If the DAF sends a check instead, enter it manually as an offline donation. Both transactions attach to the same donor record. Note: DAFpay is one-time gifts only and requires a free Chariot account to be set up first.</p>
+    </div>
+
+    <div class="card reveal d1" style="padding:1.75rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;">Jonas asked — Preventing disputed paddle raise bids</div>
+      <h4 style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.4rem;">"I swear I didn't raise my paddle for that"</h4>
+      <p style="font-size:.82rem;color:var(--text-muted);">The digital paddle raise solves this directly. Spotters enter a bidder number on their phone or tablet and hit enter twice — the gift is logged to that bidder's cart with a timestamp. Every transaction has an audit trail: who entered it, when, and at what amount. Disputed bids are easy to review and resolve. The "honor system" paddle raise disappears — everything is accounted for in real time.</p>
+    </div>
+
+    <div class="card reveal d2" style="padding:1.75rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;">James asked — Sponsors who won't use an online system</div>
+      <h4 style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.4rem;">$20,000 sponsor who wants to be invoiced, not charged online</h4>
+      <p style="font-size:.82rem;color:var(--text-muted);">Use a promo code (e.g. "INVOICE") that zeros out the transaction amount — the sponsor registers through the system, their information is captured, they're assigned to their table and given their bidder number, but no charge is processed. When the check arrives, enter it as an offline donation. Their record is complete, the tax receipt is generated, and everything flows to Tessitura. Sponsor never has to do anything they're uncomfortable with.</p>
+    </div>
+
+    <div class="card reveal d1" style="padding:1.75rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;">Jonas asked — Visual thermometer during paddle raise</div>
+      <h4 style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.4rem;">Showing the room how much is being raised in real time</h4>
+      <p style="font-size:.82rem;color:var(--text-muted);">Every time a bidder number is entered and confirmed, the display updates within two seconds. You can run: a thermometer marching toward a goal, a live dollar total, a donor name scroll (names without amounts — or with), or a "who's winning" leaderboard for buy-now items. These can be shown on any screen at the venue — HDMI, browser, projector. You can also add a matching gift announcement: "Once we hit $100K, our lead sponsor matches $25K." The room sees it happen live.</p>
+    </div>
+
+    <div class="card reveal d2" style="padding:1.75rem;">
+      <div style="font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:.5rem;">James asked — Group table management</div>
+      <h4 style="font-weight:600;font-size:.93rem;color:var(--green);margin-bottom:.4rem;">Table of 10 where the sponsor doesn't know who's coming yet</h4>
+      <p style="font-size:.82rem;color:var(--text-muted);">Register the table as a group — assign all 10 seats to the sponsor upfront. Send them a link post-purchase to fill in attendee names at their own pace. Unknown seats can be left blank until day-of. Bidder numbers can be assigned in advance and bulk-edited. At check-in, anyone scanning a QR code or being looked up at the door gets their seat assignment and their payment method captured — even if the sponsor never filled in the names ahead of time.</p>
+    </div>
+
+  </div>
+  </div>
+</div>
+
+<!-- ═══════ ACADEMY & ONBOARDING ═══════ -->
+
+<div id="onboarding" class="sw">
+  <div class="reveal">
+    <div class="lbl">Getting You Live</div>
+    <h2>Your first page live in days.<br>Mastery built in weeks.</h2>
+    <p style="max-width:640px;margin-top:.75rem;">GoFundMe Pro's Studio builder is designed so Tulsa Ballet staff can publish a fully branded donation page within days of account activation — no developers, no waiting. Ongoing onboarding is powered by the GoFundMe Pro Academy: a free, always-on learning hub with structured courses, live trainings, and a video library covering every part of the platform.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;margin-top:2.5rem;align-items:start;">
+    <!-- Academy Hero -->
+    <div class="card reveal" style="padding:0;overflow:hidden;">
+      <div style="padding:1.5rem 2rem;background:var(--green);border-bottom:1px solid rgba(255,255,255,.1);">
+        <div class="lbl" style="color:rgba(204,248,142,.7);">Included with GoFundMe Pro</div>
+        <h3 style="color:var(--lime);font-size:1.3rem;margin:0;">GoFundMe Pro Academy</h3>
+        <p style="color:rgba(255,255,255,.65);font-size:.82rem;margin-top:.35rem;"><a href="https://proacademy.gofundme.com/" target="_blank" style="color:var(--lime);text-decoration:none;">proacademy.gofundme.com</a></p>
+      </div>
+      <div style="padding:1.5rem 2rem;">
+        <p style="font-size:.875rem;color:var(--text-muted);margin-bottom:1.25rem;">The Academy is GoFundMe Pro's free, self-paced learning platform — structured courses, live training sessions, a video hub, and a library of templates and quick guides. Everything Tulsa Ballet staff need to get live, optimize campaigns, and grow giving over time.</p>
+        <div style="display:grid;gap:.6rem;">
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>Your first donation page</strong> — step-by-step walkthrough from creation to launch (20 min)</span></div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>Running a gala</strong> — plan, set up, and run your event with Live Events (30 min course)</span></div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>Running an auction</strong> — set up bids, manage transactions, close out (30 min course)</span></div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>Convert repeat donors to monthly</strong> — find candidates, reach out, convert (15 min course)</span></div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>CRM directory</strong> — Tessitura setup guides, field mappings, and support links in one place</span></div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>Building optimized donation pages</strong> — live workshop, hands-on, donor-first design (1 hr)</span></div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>Embed a donation form</strong> — add to your website for the 28% revenue lift (15 min)</span></div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>Live trainings</strong> — scheduled sessions with GoFundMe Pro experts, open Q&amp;A</span></div>
+          <div style="display:flex;gap:.75rem;align-items:flex-start;font-size:.85rem;color:var(--text-mid);"><span style="color:var(--green-light);flex-shrink:0;">✓</span> <span><strong>What's new</strong> — platform updates, new features, and release notes as they ship</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline + perks -->
+    <div style="display:grid;gap:1rem;">
+      <div class="card reveal d1" style="background:var(--lime);border:none;padding:1.75rem 2rem;">
+        <div class="lbl">Day 1</div>
+        <div style="font-family:'DM Mono',monospace;font-size:1.5rem;font-weight:500;color:var(--green);margin-bottom:.4rem;">Live and collecting gifts</div>
+        <p style="font-size:.85rem;color:var(--green-mid);">Studio's no-code builder means your first branded donation page can go live within days of account activation — before any training course is complete. Revenue starts immediately.</p>
+      </div>
+      <div class="card reveal d2" style="padding:1.5rem 1.75rem;display:flex;gap:1rem;align-items:flex-start;">
+        <div style="font-size:1.4rem;flex-shrink:0;">🎓</div>
+        <div>
+          <h4 style="font-size:.9rem;font-weight:600;color:var(--green);margin-bottom:.2rem;">Self-Paced, Always Available</h4>
+          <p style="font-size:.8rem;color:var(--text-muted);">Every course, video, and live training in the Academy is available on demand. Staff learn at their own pace — and return to specific modules when questions come up, not just during onboarding.</p>
+        </div>
+      </div>
+      <div class="card reveal d3" style="padding:1.5rem 1.75rem;display:flex;gap:1rem;align-items:flex-start;">
+        <div style="font-size:1.4rem;flex-shrink:0;">🎭</div>
+        <div>
+          <h4 style="font-size:.9rem;font-weight:600;color:var(--green);margin-bottom:.2rem;">Gala-Specific Training Included</h4>
+          <p style="font-size:.8rem;color:var(--text-muted);">Dedicated Academy courses cover running a gala, managing auctions, and Live Events basics — so Tulsa Ballet staff arrive at gala night having already walked through the platform step by step.</p>
+        </div>
+      </div>
+      <div class="card reveal d4" style="padding:1.5rem 1.75rem;display:flex;gap:1rem;align-items:flex-start;">
+        <div style="font-size:1.4rem;flex-shrink:0;">🔗</div>
+        <div>
+          <h4 style="font-size:.9rem;font-weight:600;color:var(--green);margin-bottom:.2rem;">Tessitura Integration Guide Built In</h4>
+          <p style="font-size:.8rem;color:var(--text-muted);">The Academy's CRM directory includes Tessitura setup guides, field mappings, and support links — everything needed to get the integration running without a dedicated implementation team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ CLOSING ═══════ -->
+<div id="closing" class="sw reveal" style="text-align:center;">
+  <div class="lbl" style="text-align:center;">Prepared for Steven, James, Jonas &amp; Stacey Jenkins</div>
+  <h2>Art deserves infrastructure that matches its ambition.</h2>
+  <p>Tulsa Ballet brings world-class performance to Tulsa. GoFundMe Pro is ready to bring world-class fundraising technology to match — cutting the fees that push donors to write checks, replacing pen-and-paper gala management with a platform built for the night, and putting the tools in Jonas's and James's hands to build the recurring program Tulsa Ballet doesn't yet have. Stacey will see an organization that has done its homework — every number in this proposal is backed by published research. We're excited about this partnership.</p>
+  <p style="margin-top:1rem;">We'll see you on July 9th.</p>
+  <div class="sig"><div class="sig-name">Kevin Benjamin</div><div class="sig-title">Sr. Account Executive · GoFundMe Pro · kevin@gofundme.com</div></div>
+</div>
+<footer>Confidential · Prepared exclusively for Tulsa Ballet · GoFundMe Pro · June 2026</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const fmt=n=>{
+  if(n>=1000000)return '$'+(n/1000000).toFixed(2).replace(/\.?0+$/,'')+'M';
+  return '$'+Math.round(n).toLocaleString();
+};
+
+function calcAll(){
+  const vol=+document.getElementById('vol-slider').value;
+  const cov=+document.getElementById('cov-slider').value/100;
+  const rec=+document.getElementById('rec-slider').value;
+
+  document.getElementById('vol-display').textContent=fmt(vol);
+  document.getElementById('cov-display').textContent=Math.round(cov*100)+'%';
+  document.getElementById('rec-display').textContent=fmt(rec);
+
+  const askLift=vol*0.07;
+  const payLift=vol*0.10;
+  const recGrowth=rec*0.045*0.25;
+  const combined=askLift+payLift+(rec>0?recGrowth:0);
+
+  document.getElementById('r-lift').textContent=fmt(askLift);
+  document.getElementById('r-lift-detail').textContent=`7% AI lift on ${fmt(vol)} online giving`;
+  document.getElementById('r-pay').textContent=fmt(payLift);
+  document.getElementById('r-pay-detail').textContent=`~10% conservative lift from digital wallets on ${fmt(vol)}`;
+  document.getElementById('r-rec').textContent=rec>0?fmt(recGrowth):'—';
+  document.getElementById('r-rec-detail').textContent=rec>0
+    ?`${fmt(rec)} recurring × 4.5% growth × 0.25 (Year 1 net)`
+    :'Move slider to model sustainer program growth';
+  document.getElementById('r-combined').textContent=fmt(combined);
+  document.getElementById('r-combined-detail').textContent=
+    `AI lift (${fmt(askLift)}) + payment lift (${fmt(payLift)})${rec>0?' + recurring ('+fmt(recGrowth)+')':''}`;
+}
+
+['vol-slider','cov-slider','rec-slider'].forEach(id=>
+  document.getElementById(id).addEventListener('input',calcAll));
+calcAll();
+</script>
+</body>
+</html>
